@@ -21,7 +21,7 @@
 
 ### 🔸اقدامات
 
-#### ▫️مرحله 0 - Connectivity
+#### ▫️مرحله 0 - Connectivity & Basics
 
 
 | قابلیت            | محل پیاده‌سازی | دلیل                             |
@@ -30,19 +30,20 @@
 | DHCP Server       |    RouterOS    | دادن IP به Staff, Guests, Admins |
 | Trunk Interfaces  |   CSW & ASWs   | نیاز برای ارتباطات اولیه         |
 | Access Interfaces |      ASWs      | نیاز برای ارتباطات اولیه         |
+| Password          |    کل شبکه     | پایه‌ترین لایه دفاعی             |
 
 
 #### ▫️مرحله 1 - Layer2 Security
 
 
-| قابلیت                     | محل پیاده‌سازی  | دلیل                              |
-| :------------------------- | :-------------: | :-------------------------------- |
-| Port Security + Sticky MAC |   ASW1 و ASW2   | محدودکردن دستگاه‌های متصل به پورت |
-| Unused Ports Shutdown      |  هر سه Switch   | کاهش سطح حمله فیزیکی              |
-| STP (Rapid PVST)           |  هر سه Switch   | جلوگیری از اتصال سوئیچ غیرمجاز    |
-| DHCP Snooping              |   CSW و ASWها   | مقابله با Rogue DHCP              |
-| Dynamic ARP Inspection     |      ASWها      | مقابله با ARP Spoofing            |
-| IP Source Guard            | پورت‌های Access | جلوگیری از IP Spoofing            |
+| قابلیت                     | محل پیاده‌سازی | دلیل                              |
+| :------------------------- | :------------: | :-------------------------------- |
+| Port Security + Sticky MAC |  ASW1 و ASW2   | محدودکردن دستگاه‌های متصل به پورت |
+| Unused Ports Shutdown      |  هر سه Switch  | کاهش سطح حمله فیزیکی              |
+| STP (Rapid PVST)           |  هر سه Switch  | جلوگیری از اتصال سوئیچ غیرمجاز    |
+| DHCP Snooping              |  CSW و ASWها   | مقابله با Rogue DHCP              |
+| Dynamic ARP Inspection     |      ASW2      | مقابله با ARP Spoofing            |
+| IP Source Guard            | پورت‌های ASW2  | جلوگیری از IP Spoofing            |
 
 
 #### ▫️مرحله 2 - Network Segmentation & Firewall
@@ -125,11 +126,11 @@
 
 #### ▫️کانفیگ‌‌‌های SWها
 
- - دستورات وارد شده برای [IOSvL2-CSW](./Sources/Configs/IOSvL2-CSW.md)
+ - دستورات وارد شده برای [IOSvL2-CSW](IOSvL2-CSW.md)
 	
-- دستورات وارد شده برای [IOSvL2-ASW1](./Sources/Configs/IOSvL2-ASW1.md)
+- دستورات وارد شده برای [IOSvL2-ASW1](IOSvL2-ASW1.md)
 	
-- دستورات وارد شده برای [IOSvL2-ASW2](./Sources/Configs/IOSvL2-ASW2.md)
+- دستورات وارد شده برای [IOSvL2-ASW2](IOSvL2-ASW2.md)
 
 
 #### ▫️کانفیگ‌های Windows Server
@@ -169,7 +170,15 @@
 3. تست Rapid PVST (تست BPDU Guard و Root Guard)⬇️
 ![[1 - Rapid PVST - ASW2.png]]
 
-4. 
+4. تست DHCP Snooping⬇️
+![[1 - DHCP Snooping - ASW1.png]]
+>**نکته**:
+>برای تست روی، Lubuntu با`dnsmasq`یه DHCP Server **موقت** راه انداختم‼️
+
+5. تست DAI⬇️
+![[1 - DAI - ASW1.png]]
+>**نکته**:
+>برای تست، روی Lubuntu با **ChatGPT** یه Python Script نوشتم که از **Scapy** استفاده میکرد؛ و ARP Packet حعلی میفرستاد‼️
 
 
 #### ▫️مرحله 2 - Network Segmentation & Firewall
