@@ -90,15 +90,17 @@ int ra g1/0-1
 	ip ver source
 int ra g2/0-1
 	ip ver source
-
-!
-
 ```
 >**نکته**:
 >در حین راه‌اندازی Port Security روی Interfaceهایی که VMWare VM بهشون وصل بود **مجبور** به استفاده از`sw po max 2`شدم که دلیلش رو داخل بخش "**چالش‌ها**" نوشتم‼️
 
 
 # 2
+```Cisco-IOS
+!
+
+
+```
 
 
 

@@ -55,16 +55,16 @@ ip arp ins vl 10,20,30,99
 ip arp ins val dst-mac src-mac ip
 int ra g0/0-2
 	ip arp ins trust
-
-!IPSG:
-
-
 ```
 
 
 
 # 2
+```Cisco-IOS
+!
 
+
+```
 
 
 
