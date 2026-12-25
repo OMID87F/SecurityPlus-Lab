@@ -1,5 +1,8 @@
 # 0
 ```Cisco-IOS
+!Hostname:
+ho IOSvL2-CSW
+
 !VLAN configuraion:
 vl 10
 	name Servers
@@ -13,7 +16,7 @@ vl 99
 int vl 99
 	no sh 
 	ip addr 10.0.99.2 255.255.255.240
-	ip dafault-gateway 10.0.991
+	ip default-gateway 10.0.99.1
 
 !Trunk ports configuration:
 int ra g0/0-2
@@ -22,6 +25,7 @@ int ra g0/0-2
 	sw mo tr
 	sw tr all vl 10,20,30,99
 	sw nonego
+	desc TRUNK PORT
 	do wr
 ```
 
@@ -38,14 +42,14 @@ int ra g3/0-3
 	sh
 
 !STP (Rapid PVST):
-spa mo rap
-spa vl 10,20,30,99 prio 4096
+span mo rap
+span vl 10,20,30,99 prio 4096
 int ra g0/1-2
-	spa guard root
+	span guard root
 
 !DHCP Snooping:
 ip dhc snoo
-no ip dhc snoo info opt
+no ip dhc snoo info option
 ip dhc snoo vl 10,20,30,99
 int g0/0
 ip dhc snoo trust
@@ -55,6 +59,8 @@ ip arp ins vl 10,20,30,99
 ip arp ins val dst-mac src-mac ip
 int ra g0/0-2
 	ip arp ins trust
+do wr
+
 ```
 
 

@@ -1,5 +1,8 @@
 # 0
 ```Cisco-IOS
+!Hostname:
+ho IOSvL2-ASW2
+
 !VLAN configuraion:
 vl 20
 	name Staff
@@ -11,7 +14,7 @@ vl 99
 int vl 99
 	no sh 
 	ip addr 10.0.99.4 255.255.255.240
-	ip dafault-gateway 10.0.991
+	ip default-gateway 10.0.99.1
 
 !Trunk port configuration:
 int g0/0
@@ -20,6 +23,7 @@ int g0/0
 	sw mo tr
 	sw tr all vl 20,30,99
 	sw nonego
+	desc TRUNK PORT
 	do wr
 
 !Access ports configuration:
@@ -63,14 +67,14 @@ int ra g3/0-3
 	sh
 
 !STP (Rapid PVST):
-spa mo rap
-spa vl 20,30,99 prio 61440
+span mo rap
+span vl 20,30,99 prio 61440
 int ra g1/0-1
-	spa portfast
-	spa bpdugua en
+	span portfast
+	span bpdugua en
 int ra g2/0-1
-	spa portfast
-	spa bpdugua en
+	span portfast
+	span bpdugua en
 
 !DHCP Snooping:
 ip dhc snoo
