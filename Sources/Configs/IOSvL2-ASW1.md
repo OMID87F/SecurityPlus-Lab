@@ -73,19 +73,6 @@ int g1/0
 int g2/0
 	span portfast
 	span bpdugua en
-
-!DHCP Snooping:
-ip dhc snoo
-ip dhc snoo info opt
-ip dhc snoo vl 99
-int g0/0
-ip dhc snoo trust
-
-!DAI:
-ip arp ins vl 99
-ip arp ins val dst-mac src-mac ip
-int g0/0
-	ip arp ins trust
 ```
 >**نکته**:
 >در حین راه‌اندازی Port Security روی Interfaceهایی که VMWare VM بهشون وصل بود **مجبور** به استفاده از`sw po max 2`شدم که دلیلش رو داخل بخش "**چالش‌ها**" نوشتم‼️

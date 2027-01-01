@@ -1,5 +1,5 @@
 # 0
-```RouterOS
+```sh
 /system/identity
 	set name=RouterOS-Firewall
 
@@ -9,6 +9,11 @@
 	set www disabled=yes
 	set api disabled=yes
 	set api-ssl disabled=yes
+
+/user/
+	[admin@RouterOS-Firewall] > add name=omid password=omidpass group=full comment="Absolute Admin"
+	[omid@RouterOS-Firewall] > remove admin
+
 
 /interface/ethernet
 	set [ find default-name=ether1 ] name="ether1 -> WAN"
@@ -49,8 +54,8 @@
 
 
 # 2
-```RouterOS
-;;;Statefull Firewall + Egress Filtering + Default Deny:
+```sh
+#Statefull Firewall + Egress Filtering + Default Deny:
 /ip/firewall/address-list
 	add list=INTERNAL-NETWORKS address=10.0.10.0/29 comment="VLAN10-Server"
 	add list=INTERNAL-NETWORKS address=10.0.20.0/27 comment="VLAN20-Staff"
@@ -84,9 +89,25 @@
 	
 	add chain=forward action=drop comment="Default Deny Forward"
 
-;;;NAT:
+#NAT:
 /ip/firewall/nat
-	add chain=srcnat  src-address-list=LAN-SUBNETS out-interface="ether1 -> WAN" action=masquerade comment="NAT - LAN-SUNETS -> WAN"
+	add chain=srcnat  src-address-list=LAN-SUBNETS out-interface="ether1 -> WAN" action=masquerade comment="NAT - LAN-SUNETS -> WAN"	
+
+#Input chain hardening:
+/ip/firewall/filter/
+	add chain=input action=accept protocol=tcp port=8291,22 src-address=10.0.99.0/28
+	
+	add chain=input action=accept protocol=icmp comment="Accept ICMP from any"
+	
+	add chain=input action=accept protocol=udp port=67 src-address=10.0.20.0/27 comment="Accept DHCP requests form VLAN20"
+	
+	add chain=input action=accept protocol=udp port=67 src-address=10.0.30.0/27 comment="Accept DHCP requests form VLAN30"
+	
+	add chain=input action=accept connection-state=established,related src-address-list=LAN-SUBNETS comment="Accept established & related"
+
+	add chain=input action=drop  connection-state=invalid comment="Drop invalid"
+	
+	add chain=input action=drop comment="Default Deny Input"
 ```
 
 

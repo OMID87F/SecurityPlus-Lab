@@ -79,12 +79,12 @@ int ra g2/0-1
 !DHCP Snooping:
 ip dhc snoo
 no ip dhc snoo info opt
-ip dhc snoo vl 20,30,99
+ip dhc snoo vl 20,30
 int g0/0
 ip dhc snoo trust
 
 !DAI:
-ip arp ins vl 20,30,99
+ip arp ins vl 20,30
 ip arp ins val dst-mac src-mac ip
 int g0/0
 	ip arp ins trust

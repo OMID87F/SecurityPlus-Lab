@@ -3,6 +3,9 @@
 !Hostname:
 ho IOSvL2-CSW
 
+!Password:
+enable secret omidsec
+
 !VLAN configuraion:
 vl 10
 	name Servers
@@ -50,17 +53,16 @@ int ra g0/1-2
 !DHCP Snooping:
 ip dhc snoo
 no ip dhc snoo info option
-ip dhc snoo vl 10,20,30,99
+ip dhc snoo vl 20,30
 int g0/0
 ip dhc snoo trust
 
 !DAI:
-ip arp ins vl 10,20,30,99
+ip arp ins vl 20,30
 ip arp ins val dst-mac src-mac ip
 int ra g0/0-2
 	ip arp ins trust
 do wr
-
 ```
 
 
