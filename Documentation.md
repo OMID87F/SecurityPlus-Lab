@@ -56,6 +56,7 @@
 | Egress Filtering  |  MikroTik CHR  | کنترل ارتباطات خروجی                    |
 |  Guest Isolation  |    VLAN 30     | جلوگیری از دسترسی Guest به منابع داخلی  |
 |        NAT        |  MikroTik CHR  | مدیریت دسترسی اینترنتی                  |
+| Router Hardening  |  MikroTik CHR  | جلوگیری از دسترسی بی‌‌مورد به روتر      |
 
 
 #### ▫️مرحله 3 - Secure Network Management
@@ -121,7 +122,7 @@
 
 #### ▫️کانفیگ‌‌‌های روی SWها
 
- - دستورات وارد شده برای [IOSvL2-CSW](./Sources/Configs/IOSvL2-CSW.md)
+ - دستورات وارد شده برای [IOSvL2-CSW](IOSvL2-CSW.md)
 	
 - دستورات وارد شده برای [IOSvL2-ASW1](./Sources/Configs/IOSvL2-ASW1.md)
 	
@@ -173,13 +174,25 @@
 5. تست DAI⬇️
 ![[1 - DAI - ASW1.png]]
 >**نکته**:
->برای تست، روی Lubuntu با **ChatGPT** یه Python Script نوشتیم که از **Scapy** استفاده میکرد؛ و ARP Packet حعلی میفرستاد‼️
+>برای تست، روی Lubuntu با **ChatGPT** یه Python Script نوشتیم که از **Scapy** استفاده میکرد؛ و ARP Packet جعلی میفرستاد‼️
 
 
 #### ▫️مرحله 2 - Network Segmentation & Firewall
 
 >**آزمایش:**
 >بررسی اینکه Guest به Server یا Management دسترسی **نداشته** باشه، Staff فقط به سرویس‌های **مجاز** دسترسی داشته باشه و Admin امکان دسترسی به همه رو **داشته** باشه.
+
+1. 
+
+
+
+
+
+
+
+
+
+
 
 
 
